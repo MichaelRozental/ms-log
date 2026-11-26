@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0e6a5e">
+<title>אימון</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f3f0e8;
+    --card: #fffdf9;
+    --ink: #1c2826;
+    --muted: #667370;
+    --line: #e0d9cb;
+    --accent: #0e6a5e;
+    --accent-ink: #ffffff;
+    --done: #dcefe7;
+    --done-ink: #0b5248;
+    --warn: #9a5b00;
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111615;
+      --card: #1a2120;
+      --ink: #e8efec;
+      --muted: #93a19d;
+      --line: #2a3533;
+      --accent: #58c7b2;
+      --accent-ink: #06211c;
+      --done: #16382f;
+      --done-ink: #a6e5d6;
+      --warn: #e3b05a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0 auto;
+    max-width: 560px;
+    padding: 0 16px calc(130px + env(safe-area-inset-bottom));
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Hebrew", Arial, sans-serif;
+  }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .top { display: flex; align-items: center; gap: 12px; padding: calc(18px + env(safe-area-inset-top)) 0 10px; }
+  .top h1 { margin: 0; font-size: 26px; line-height: 1.15; }
+  .top p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+  .icon-btn {
+    margin-inline-start: auto; flex: none; width: 48px; height: 48px; border-radius: 14px;
+    border: 1px solid var(--line); background: var(--card); font-size: 22px; line-height: 1;
+  }
+
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: 14px; background: var(--line); }
+  .tabs button { min-height: 44px; border: 0; border-radius: 10px; background: transparent; font-weight: 600; color: var(--muted); }
+  .tabs button[aria-selected="true"] { background: var(--card); color: var(--ink); }
+
+  .sync {
+    display: block; width: 100%; margin: 10px 0 0; padding: 8px 4px; border: 0; background: transparent;
+    text-align: start; font-size: 14px; color: var(--muted);
+  }
+  .sync.is-pending { color: var(--warn); font-weight: 600; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin-top: 12px; }
+  .saved { background: var(--done); color: var(--done-ink); border-color: transparent; }
+
+  .check-row {
+    display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; margin-top: 12px; padding: 10px 14px;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); text-align: start;
+  }
+  .check-row .dot {
+    flex: none; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--muted);
+    display: grid; place-items: center; font-size: 16px; color: transparent;
+  }
+  .check-row b { display: block; font-size: 17px; }
+  .check-row small { display: block; color: var(--muted); font-size: 14px; }
+  .check-row[aria-pressed="true"] { background: var(--done); border-color: transparent; color: var(--done-ink); }
+  .check-row[aria-pressed="true"] small { color: inherit; opacity: .8; }
+  .check-row[aria-pressed="true"] .dot { background: var(--done-ink); border-color: var(--done-ink); color: var(--done); }
+
+  .ex-head { display: flex; align-items: center; gap: 12px; }
+  .machine {
+    flex: none; width: 60px; height: 60px; border-radius: 14px; background: var(--accent); color: var(--accent-ink);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1;
+  }
+  .machine small { font-size: 11px; opacity: .85; margin-bottom: 3px; }
+  .machine b { font-size: 26px; font-variant-numeric: tabular-nums; }
+  .ex-text { min-width: 0; }
+  .ex-name { margin: 0; font-size: 18px; line-height: 1.25; text-wrap: balance; }
+  .ex-meta { margin: 3px 0 0; color: var(--muted); font-size: 14px; }
+  .count { margin-inline-start: auto; flex: none; font-size: 14px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .card.is-complete .count { color: var(--done-ink); }
+
+  .weight { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+  .weight .lbl { font-size: 14px; color: var(--muted); margin-inline-end: auto; }
+  .weight input {
+    width: 96px; height: 48px; text-align: center; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums;
+    border: 1px solid var(--line); border-radius: 12px; background: var(--bg);
+  }
+  .step { width: 48px; height: 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); font-size: 24px; line-height: 1; }
+
+  .sets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .set { border: 1px solid var(--line); border-radius: 12px; background: var(--bg); overflow: hidden; }
+  .set-btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 52px;
+    border: 0; background: transparent; font-weight: 700;
+  }
+  .set-mark { opacity: .22; }
+  .reps { display: flex; align-items: center; justify-content: center; gap: 2px; padding: 2px 4px 4px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  .reps select { border: 0; background: transparent; padding: 8px 2px; font-size: 16px; font-weight: 700; color: var(--ink); }
+  .set.is-done { background: var(--done); border-color: transparent; color: var(--done-ink); }
+  .set.is-done .set-mark { opacity: 1; }
+  .set.is-done .reps { border-top-color: transparent; color: inherit; }
+  .set.is-done .reps select { color: inherit; }
+
+  .finish h2 { margin: 0 0 8px; font-size: 17px; }
+  .feel { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .feel button { min-height: 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); font-size: 18px; font-weight: 700; }
+  .feel button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .scale { display: flex; justify-content: space-between; margin: 4px 2px 12px; font-size: 13px; color: var(--muted); }
+  textarea { width: 100%; min-height: 72px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); resize: vertical; }
+  .primary {
+    width: 100%; min-height: 56px; margin-top: 12px; border: 0; border-radius: 14px;
+    background: var(--accent); color: var(--accent-ink); font-size: 18px; font-weight: 700;
+  }
+  .flash { margin: 10px 0 0; color: var(--warn); font-weight: 600; min-height: 1.45em; }
+
+  .history { margin-top: 18px; color: var(--muted); }
+  .history summary { padding: 10px 2px; font-weight: 600; }
+  .history ul { list-style: none; margin: 0; padding: 0; }
+  .history li { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 8px; padding: 8px 2px; border-top: 1px solid var(--line); font-size: 15px; font-variant-numeric: tabular-nums; }
+
+  .rest {
+    position: fixed; inset-inline: 0; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--ink); color: var(--bg);
+  }
+  .rest[hidden] { display: none; }
+  .rest-info { flex: 1; min-width: 0; }
+  .rest-label { font-size: 13px; opacity: .75; }
+  .rest-time { font-size: 28px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .rest-track { height: 4px; margin-top: 6px; border-radius: 2px; background: rgba(128, 128, 128, .4); overflow: hidden; }
+  .rest-bar { height: 100%; background: currentColor; transform-origin: right center; }
+  .rest button { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid currentColor; background: transparent; color: inherit; font-weight: 600; }
+
+  dialog { width: min(92vw, 480px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--ink); padding: 18px; }
+  dialog::backdrop { background: rgba(0, 0, 0, .5); }
+  dialog h2 { margin: 0 0 6px; font-size: 20px; }
+  dialog p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+  dialog input { width: 100%; height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-size: 14px; }
+  .dlg-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .dlg-row button { flex: 1; min-height: 46px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); font-weight: 600; }
+  .dlg-row .go { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  #testResult { min-height: 1.45em; margin: 10px 0 0; font-weight: 600; color: var(--ink); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .set, .check-row, .feel button { transition: background-color .15s ease; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div>
+    <h1 id="title">אימון</h1>
+    <p id="subtitle"></p>
+  </div>
+  <button type="button" class="icon-btn" id="openSettings" aria-label="הגדרות חיבור לגיליון">⚙</button>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="בחירת אימון">
+  <button type="button" role="tab" data-tab="A">אימון א׳ · שני</button>
+  <button type="button" role="tab" data-tab="B">אימון ב׳ · שישי</button>
+</nav>
+
+<button type="button" class="sync" id="sync" role="status"></button>
+
+<main id="app"></main>
+
+<div class="rest" id="rest" hidden>
+  <div class="rest-info">
+    <div class="rest-label">מנוחה בין סטים</div>
+    <div class="rest-time" id="restTime" aria-live="off">1:30</div>
+    <div class="rest-track"><div class="rest-bar" id="restBar"></div></div>
+  </div>
+  <button type="button" id="restSkip">דלג</button>
+</div>
+
+<dialog id="settings">
+  <form method="dialog">
+    <h2>חיבור לגיליון</h2>
+    <p>הדבק כאן את כתובת ה-Web App של Apps Script (מסתיימת ב-‎/exec). הכתובת נשמרת רק בטלפון הזה.</p>
+    <label class="sr" for="apiUrl">כתובת ה-Web App</label>
+    <input id="apiUrl" type="url" dir="ltr" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec">
+    <p id="testResult" role="status"></p>
+    <div class="dlg-row">
+      <button type="button" id="testApi">בדיקת חיבור</button>
+      <button type="submit" value="save" class="go">שמירה</button>
+      <button type="submit" value="cancel">סגירה</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- התוכנית ---------- */
+  const REST_SECONDS = 90;
+
+  const ABS = { id: 'abs', name: 'בטן', machine: 16, repsMin: 12, repsMax: 15, start: null };
+
+  const PLAN = {
+    A: {
+      title: 'אימון א׳', short: 'א׳', day: 1, dayName: 'יום שני',
+      exercises: [
+        { id: 'leg_press',      name: 'לחיצת רגליים',     machine: 10, repsMin: 10, repsMax: 12, start: 32 },
+        { id: 'chest_press',    name: 'לחיצת חזה',        machine: 5,  repsMin: 10, repsMax: 12, start: 20 },
+        { id: 'lat_pulldown',   name: 'משיכה מטה – גב',   machine: 11, repsMin: 10, repsMax: 12, start: 35 },
+        { id: 'shoulder_press', name: 'לחיצת כתפיים',     machine: 4,  repsMin: 10, repsMax: 12, start: 16 },
+        ABS
+      ]
+    },
+    B: {
+      title: 'אימון ב׳', short: 'ב׳', day: 5, dayName: 'יום שישי',
+      exercises: [
+        { id: 'leg_extension', name: 'הרמת רגליים (פשיטת ברכיים)',  machine: 1,  repsMin: 10, repsMax: 12, start: 27 },
+        { id: 'leg_curl',      name: 'הורדת רגליים (כפיפת ברכיים)', machine: 2,  repsMin: 10, repsMax: 12, start: 25 },
+        { id: 'incline_press', name: 'לחיצת חזה בשיפוע',            machine: 13, repsMin: 10, repsMax: 12, start: 15 },
+        { id: 'seated_row',    name: 'חתירה כנגד מכונה – גב',       machine: 9,  repsMin: 10, repsMax: 12, start: 30 },
+        ABS
+      ]
+    }
+  };
+
+  const STEPS = {
+    warmup:  { title: 'חימום',   note: '5–10 דקות הליכה מהירה או אופניים' },
+    cardio:  { title: 'אירובי',  note: '15 דקות, מתנשף אבל עדיין מסוגל לדבר' },
+    stretch: { title: 'מתיחות',  note: '5 דקות' }
+  };
+
+  /* ---------- אחסון בטלפון ---------- */
+  const store = {
+    get(key, fallback) {
+      try {
+        const v = localStorage.getItem('gym.' + key);
+        return v === null ? fallback : JSON.parse(v);
+      } catch (e) { return fallback; }
+    },
+    set(key, value) {
+      try { localStorage.setItem('gym.' + key, JSON.stringify(value)); } catch (e) { /* ממשיכים בלי שמירה */ }
+    },
+    del(key) {
+      try { localStorage.removeItem('gym.' + key); } catch (e) { /* כנ"ל */ }
+    }
+  };
+
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pad = n => String(n).padStart(2, '0');
+  const dayKey = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const validApi = url => /^https:\/\/script\.google\.com\/.+\/exec$/.test(url || '');
+
+  /* ---------- מצב ---------- */
+  let api = store.get('api', '');
+  let last = store.get('last', {});      // המשקל והחזרות האחרונים לכל תרגיל
+  let queue = store.get('queue', []);    // אימונים שעוד לא נשלחו לגיליון
+  let log = store.get('log', []);        // אימונים אחרונים, לתצוגה
+  let draft = store.get('draft', null);  // האימון הנוכחי
+  let savedNote = '';
+  let syncError = '';
+  let flushing = false;
+
+  // קישור הגדרה חד-פעמי: ‎#api=<כתובת>
+  const hashMatch = location.hash.match(/^#api=(.+)$/);
+  if (hashMatch) {
+    const fromHash = decodeURIComponent(hashMatch[1]);
+    if (validApi(fromHash)) { api = fromHash; store.set('api', api); }
+    window.history.replaceState(null, '', location.pathname + location.search);
+  }
+
+  function defaultWorkout() {
+    const d = new Date().getDay();
+    if (d === PLAN.A.day) return 'A';
+    if (d === PLAN.B.day) return 'B';
+    return log.length && log[0].workout === 'A' ? 'B' : 'A';
+  }
+
+  function newDraft(workout) {
+    const now = new Date();
+    return {
+      id: dayKey(now) + '-' + workout + '-' + Math.random().toString(36).slice(2, 6),
+      workout: workout, day: dayKey(now), startedAt: null, touchedAt: null,
+      weights: {}, sets: {}, warmup: false, cardio: false, stretch: false, feeling: null, notes: ''
+    };
+  }
+
+  const anySets = d => Object.keys(d.sets).some(k => d.sets[k].some(r => r != null));
+  const hasProgress = d => anySets(d) || d.warmup || d.cardio || d.stretch || !!d.notes;
+
+  function touch() { draft.touchedAt = Date.now(); store.set('draft', draft); }
+  function begin() { if (!draft.startedAt) draft.startedAt = Date.now(); }
+
+  function findExercise(id) {
+    return PLAN[draft.workout].exercises.find(ex => ex.id === id);
+  }
+
+  function currentWeight(ex) {
+    if (draft.weights[ex.id] !== undefined) return draft.weights[ex.id];
+    if (last[ex.id] && last[ex.id].weight != null) return last[ex.id].weight;
+    return ex.start;
+  }
+
+  /* ---------- סיום אימון ---------- */
+  function finalize(d, endMs) {
+    const w = PLAN[d.workout];
+    const start = d.startedAt || endMs;
+    const exercises = w.exercises
+      .filter(ex => (d.sets[ex.id] || []).some(r => r != null))
+      .map(ex => ({
+        code: ex.id, name: ex.name, machine: ex.machine,
+        weight: d.weights[ex.id] !== undefined ? d.weights[ex.id] : null,
+        sets: [0, 1, 2].map(i => (d.sets[ex.id][i] != null ? d.sets[ex.id][i] : null))
+      }));
+    return {
+      id: d.id, date: new Date(start).toISOString(), workout: w.short, workoutKey: d.workout,
+      durationMin: Math.max(1, Math.round((endMs - start) / 60000)),
+      warmup: !!d.warmup, cardio: !!d.cardio, stretch: !!d.stretch,
+      feeling: d.feeling, notes: d.notes || '', exercises: exercises
+    };
+  }
+
+  function commit(session) {
+    session.exercises.forEach(x => { last[x.code] = { weight: x.weight, sets: x.sets, date: session.date }; });
+    store.set('last', last);
+    log.unshift({ date: session.date, workout: session.workoutKey, durationMin: session.durationMin });
+    log = log.slice(0, 30);
+    store.set('log', log);
+    queue.push(session);
+    queue = queue.slice(-50);
+    store.set('queue', queue);
+  }
+
+  // אימון מיום קודם שלא נסגר: שומרים אותו כדי שלא יאבד
+  if (draft && draft.day !== dayKey(new Date())) {
+    if (anySets(draft)) commit(finalize(draft, draft.touchedAt || Date.now()));
+    draft = null;
+    store.del('draft');
+  }
+  if (!draft || !PLAN[draft.workout]) draft = newDraft(defaultWorkout());
+
+  /* ---------- סנכרון עם הגיליון ---------- */
+  async function flushQueue() {
+    if (flushing || !api || !queue.length) { paintSync(); return; }
+    flushing = true;
+    paintSync();
+    try {
+      while (queue.length) {
+        const res = await fetch(api, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(queue[0])
+        });
+        const data = await res.json();
+        if (!data || !data.ok) throw new Error((data && data.error) || 'שגיאה בשמירה');
+        queue.shift();
+        store.set('queue', queue);
+      }
+      syncError = '';
+    } catch (err) {
+      syncError = String((err && err.message) || err);
+    }
+    flushing = false;
+    paintSync();
+  }
+
+  async function pullLast() {
+    if (!api) return;
+    try {
+      const res = await fetch(api + '?action=last');
+      const data = await res.json();
+      if (!data || !data.ok || !data.last) return;
+      let changed = false;
+      Object.keys(data.last).forEach(code => {
+        const remote = data.last[code];
+        const local = last[code];
+        if (!local || (remote.date && remote.date > (local.date || ''))) { last[code] = remote; changed = true; }
+      });
+      if (changed) {
+        store.set('last', last);
+        if (!hasProgress(draft)) render();
+      }
+    } catch (e) { /* אין קליטה – ממשיכים עם מה ששמור בטלפון */ }
+  }
+
+  function paintSync() {
+    const el = $('#sync');
+    let text;
+    let pending = false;
+    if (!api) text = 'נשמר בטלפון בלבד. לחיבור לגיליון לחץ כאן.';
+    else if (flushing) text = 'מסנכרן עם הגיליון…';
+    else if (queue.length) {
+      pending = true;
+      text = (queue.length === 1 ? 'אימון אחד ממתין' : queue.length + ' אימונים ממתינים') + ' לסנכרון. לחץ לניסיון חוזר.';
+    } else text = 'מחובר לגיליון ✓';
+    el.textContent = text;
+    el.title = pending && syncError ? syncError : '';
+    el.classList.toggle('is-pending', pending);
+  }
+
+  /* ---------- תצוגה ---------- */
+  function stepRow(key) {
+    const s = STEPS[key];
+    return '<button type="button" class="check-row" data-act="toggle" data-k="' + key + '" aria-pressed="' + (draft[key] ? 'true' : 'false') + '">' +
+      '<span class="dot" aria-hidden="true">✓</span>' +
+      '<span><b>' + s.title + '</b><small>' + s.note + '</small></span></button>';
+  }
+
+  function hint(ex) {
+    const l = last[ex.id];
+    if (!l) return ex.start != null ? 'משקל פתיחה מוצע: ' + ex.start + ' ק״ג' : 'מתחילים קל';
+    const reps = (l.sets || []).filter(r => r != null);
+    const weight = l.weight != null ? l.weight + ' ק״ג' : 'בלי משקל';
+    const full = reps.length === 3 && reps.every(r => r >= ex.repsMax);
+    return 'פעם קודמת: ' + weight + (reps.length ? ' · ' + reps.join(', ') : '') + (full ? ' – אפשר להעלות מעט' : '');
+  }
+
+  function exerciseCard(ex) {
+    const sets = draft.sets[ex.id] || [null, null, null];
+    const done = sets.filter(r => r != null).length;
+    const weight = currentWeight(ex);
+    let options = '';
+    const cells = [0, 1, 2].map(i => {
+      const isDone = sets[i] != null;
+      const value = isDone ? sets[i] : ex.repsMax;
+      options = '';
+      for (let r = 4; r <= 20; r++) options += '<option' + (r === value ? ' selected' : '') + '>' + r + '</option>';
+      return '<div class="set' + (isDone ? ' is-done' : '') + '">' +
+        '<button type="button" class="set-btn" data-act="set" data-ex="' + ex.id + '" data-i="' + i + '" aria-pressed="' + (isDone ? 'true' : 'false') + '">' +
+          '<span>סט ' + (i + 1) + '</span><span class="set-mark" aria-hidden="true">✓</span></button>' +
+        '<label class="reps"><span class="sr">חזרות בסט ' + (i + 1) + '</span>' +
+          '<select data-act="reps" data-ex="' + ex.id + '" data-i="' + i + '">' + options + '</select><span aria-hidden="true">חזרות</span></label>' +
+        '</div>';
+    }).join('');
+
+    return '<section class="card' + (done === 3 ? ' is-complete' : '') + '" data-card="' + ex.id + '">' +
+      '<div class="ex-head">' +
+        '<div class="machine"><small>מכונה</small><b>' + ex.machine + '</b></div>' +
+        '<div class="ex-text"><h2 class="ex-name">' + esc(ex.name) + '</h2>' +
+          '<p class="ex-meta">3 סטים · ' + ex.repsMin + '–' + ex.repsMax + ' חזרות</p></div>' +
+        '<span class="count" aria-label="' + done + ' מתוך 3 סטים">' + done + '/3</span>' +
+      '</div>' +
+      '<div class="weight">' +
+        '<span class="lbl">' + esc(hint(ex)) + '</span>' +
+        '<button type="button" class="step" data-act="step" data-ex="' + ex.id + '" data-d="-1" aria-label="להוריד קילו">−</button>' +
+        '<label><span class="sr">משקל בק״ג</span>' +
+          '<input type="number" inputmode="decimal" step="0.5" min="0" data-act="weight" data-ex="' + ex.id + '" value="' + (weight != null ? weight : '') + '" placeholder="ק״ג"></label>' +
+        '<button type="button" class="step" data-act="step" data-ex="' + ex.id + '" data-d="1" aria-label="להוסיף קילו">+</button>' +
+      '</div>' +
+      '<div class="sets">' + cells + '</div>' +
+    '</section>';
+  }
+
+  function finishBlock() {
+    let feel = '';
+    for (let v = 1; v <= 5; v++) {
+      feel += '<button type="button" data-act="feel" data-v="' + v + '" aria-pressed="' + (draft.feeling === v ? 'true' : 'false') + '">' + v + '</button>';
+    }
+    return '<section class="card finish">' +
+      '<h2 id="feelTitle">איך ההרגשה אחרי האימון?</h2>' +
+      '<div class="feel" role="group" aria-labelledby="feelTitle">' + feel + '</div>' +
+      '<div class="scale"><span>1 – חלש</span><span>5 – מצוין</span></div>' +
+      '<label class="sr" for="notes">הערות</label>' +
+      '<textarea id="notes" data-act="notes" placeholder="הערות (לא חובה)"></textarea>' +
+      '<button type="button" class="primary" data-act="finish">סיום ושמירה</button>' +
+      '<p class="flash" id="flash" role="alert"></p>' +
+    '</section>';
+  }
+
+  function historyBlock() {
+    if (!log.length) return '';
+    const items = log.slice(0, 8).map(h => {
+      const date = new Date(h.date).toLocaleDateString('he-IL', { weekday: 'short', day: 'numeric', month: 'numeric' });
+      const title = PLAN[h.workout] ? PLAN[h.workout].title : h.workout;
+      return '<li><span>' + esc(date) + '</span><span>' + esc(title) + '</span><span>' +
+        (h.durationMin != null ? esc(h.durationMin) + ' דק׳' : '') + '</span></li>';
+    }).join('');
+    return '<details class="history"><summary>אימונים אחרונים</summary><ul>' + items + '</ul></details>';
+  }
+
+  function render() {
+    const w = PLAN[draft.workout];
+    $('#title').textContent = w.title;
+    $('#subtitle').textContent = new Date().toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'long' });
+    document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === draft.workout ? 'true' : 'false'));
+
+    const parts = [];
+    if (savedNote) parts.push('<div class="card saved" role="status"><strong>האימון נשמר.</strong> ' + esc(savedNote) + '</div>');
+    parts.push(stepRow('warmup'));
+    w.exercises.forEach(ex => parts.push(exerciseCard(ex)));
+    parts.push(stepRow('cardio'));
+    parts.push(stepRow('stretch'));
+    parts.push(finishBlock());
+    parts.push(historyBlock());
+    $('#app').innerHTML = parts.join('');
+    $('#notes').value = draft.notes || '';
+    paintSync();
+  }
+
+  function refreshCard(exId) {
+    const el = $('[data-card="' + exId + '"]');
+    if (el) el.outerHTML = exerciseCard(findExercise(exId));
+  }
+
+  /* ---------- פעולות ---------- */
+  function toggleSet(exId, i) {
+    const ex = findExercise(exId);
+    if (!ex) return;
+    const sets = draft.sets[exId] || (draft.sets[exId] = [null, null, null]);
+    if (sets[i] == null) {
+      const sel = $('[data-card="' + exId + '"] select[data-i="' + i + '"]');
+      sets[i] = Number(sel.value);
+      if (draft.weights[exId] === undefined) draft.weights[exId] = currentWeight(ex);
+      begin();
+      startRest();
+    } else {
+      sets[i] = null;
+    }
+    touch();
+    refreshCard(exId);
+  }
+
+  function stepWeight(exId, delta) {
+    const ex = findExercise(exId);
+    if (!ex) return;
+    const base = currentWeight(ex) || 0;
+    const next = Math.max(0, Math.round((base + delta) * 2) / 2);
+    draft.weights[exId] = next;
+    touch();
+    const input = $('[data-card="' + exId + '"] input[data-act="weight"]');
+    if (input) input.value = next;
+  }
+
+  function finish() {
+    if (!anySets(draft)) {
+      $('#flash').textContent = 'עוד לא סומן אף סט.';
+      return;
+    }
+    stopRest(false);
+    const session = finalize(draft, Date.now());
+    commit(session);
+    const setCount = session.exercises.reduce((n, x) => n + x.sets.filter(r => r != null).length, 0);
+    savedNote = setCount + ' סטים, ' + session.durationMin + ' דקות.';
+    draft = newDraft(defaultWorkout());
+    store.set('draft', draft);
+    render();
+    window.scrollTo(0, 0);
+    flushQueue();
+  }
+
+  const app = $('#app');
+
+  app.addEventListener('click', function (e) {
+    const el = e.target.closest('button[data-act]');
+    if (!el) return;
+    const act = el.dataset.act;
+    if (act === 'set') toggleSet(el.dataset.ex, Number(el.dataset.i));
+    else if (act === 'step') stepWeight(el.dataset.ex, Number(el.dataset.d));
+    else if (act === 'toggle') {
+      const key = el.dataset.k;
+      draft[key] = !draft[key];
+      if (draft[key]) begin();
+      touch();
+      el.setAttribute('aria-pressed', draft[key] ? 'true' : 'false');
+    } else if (act === 'feel') {
+      const v = Number(el.dataset.v);
+      draft.feeling = draft.feeling === v ? null : v;
+      touch();
+      document.querySelectorAll('[data-act="feel"]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.v) === draft.feeling ? 'true' : 'false'));
+    } else if (act === 'finish') finish();
+  });
+
+  app.addEventListener('change', function (e) {
+    const el = e.target;
+    if (el.dataset.act !== 'reps') return;
+    const sets = draft.sets[el.dataset.ex];
+    const i = Number(el.dataset.i);
+    if (sets && sets[i] != null) { sets[i] = Number(el.value); touch(); }
+  });
+
+  app.addEventListener('input', function (e) {
+    const el = e.target;
+    if (el.dataset.act === 'weight') {
+      draft.weights[el.dataset.ex] = el.value === '' ? null : Number(el.value);
+      touch();
+    } else if (el.dataset.act === 'notes') {
+      draft.notes = el.value;
+      touch();
+    }
+  });
+
+  document.querySelectorAll('[data-tab]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      const key = b.dataset.tab;
+      if (key === draft.workout) return;
+      if (hasProgress(draft) && !confirm('להחליף אימון? הסימונים של האימון הנוכחי יימחקו.')) return;
+      stopRest(false);
+      savedNote = '';
+      draft = newDraft(key);
+      store.set('draft', draft);
+      render();
+    });
+  });
+
+  $('#sync').addEventListener('click', function () {
+    if (!api) openSettings(); else flushQueue();
+  });
+
+  /* ---------- שעון מנוחה ---------- */
+  const restEl = $('#rest');
+  const restTime = $('#restTime');
+  const restBar = $('#restBar');
+  let restEnd = 0;
+  let restTimer = null;
+
+  function tick() {
+    const left = Math.ceil((restEnd - Date.now()) / 1000);
+    if (left <= 0) { stopRest(true); return; }
+    restTime.textContent = Math.floor(left / 60) + ':' + pad(left % 60);
+    restBar.style.transform = 'scaleX(' + Math.min(1, left / REST_SECONDS) + ')';
+  }
+
+  function startRest() {
+    restEnd = Date.now() + REST_SECONDS * 1000;
+    restEl.hidden = false;
+    tick();
+    if (!restTimer) restTimer = setInterval(tick, 250);
+  }
+
+  function stopRest(finished) {
+    if (restTimer) { clearInterval(restTimer); restTimer = null; }
+    if (!finished) { restEl.hidden = true; return; }
+    restTime.textContent = 'ממשיכים';
+    restBar.style.transform = 'scaleX(0)';
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+    setTimeout(function () { if (!restTimer) restEl.hidden = true; }, 4000);
+  }
+
+  $('#restSkip').addEventListener('click', function () { stopRest(false); });
+
+  /* ---------- הגדרות ---------- */
+  const dlg = $('#settings');
+  const apiInput = $('#apiUrl');
+  const testResult = $('#testResult');
+
+  function applyApi(url) {
+    api = url;
+    if (api) store.set('api', api); else store.del('api');
+    syncError = '';
+    paintSync();
+    flushQueue();
+    pullLast();
+  }
+
+  function openSettings() {
+    apiInput.value = api;
+    testResult.textContent = '';
+    if (typeof dlg.showModal === 'function') { dlg.returnValue = ''; dlg.showModal(); return; }
+    const typed = prompt('כתובת ה-Web App של Apps Script:', api);
+    if (typed === null) return;
+    const url = typed.trim();
+    if (url && !validApi(url)) { alert('זו לא נראית כתובת Web App של Apps Script.'); return; }
+    applyApi(url);
+  }
+
+  $('#openSettings').addEventListener('click', openSettings);
+
+  $('#testApi').addEventListener('click', async function () {
+    const url = apiInput.value.trim();
+    if (!validApi(url)) { testResult.textContent = 'הכתובת צריכה להתחיל ב-script.google.com ולהסתיים ב-/exec.'; return; }
+    testResult.textContent = 'בודק…';
+    try {
+      const res = await fetch(url + '?action=ping');
+      const data = await res.json();
+      testResult.textContent = data && data.ok ? 'החיבור תקין ✓' : 'הגיליון ענה, אבל לא כמצופה.';
+    } catch (e) {
+      testResult.textContent = 'אין חיבור. בדוק שהפריסה מוגדרת עם גישה ל"כל אחד".';
+    }
+  });
+
+  dlg.addEventListener('close', function () {
+    if (dlg.returnValue !== 'save') return;
+    const url = apiInput.value.trim();
+    if (url && !validApi(url)) { alert('הכתובת לא נשמרה: היא צריכה להסתיים ב-/exec.'); return; }
+    applyApi(url);
+  });
+
+  /* ---------- התחלה ---------- */
+  window.addEventListener('online', flushQueue);
+  store.set('draft', draft);
+  render();
+  flushQueue();
+  pullLast();
+})();
+</script>
+</body>
+</html>
