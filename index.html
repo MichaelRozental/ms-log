@@ -4,189 +4,224 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0e6a5e">
+<meta name="theme-color" content="#FFD23F">
 <title>אימון</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Karantina:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    color-scheme: light dark;
-    --bg: #f3f0e8;
-    --card: #fffdf9;
-    --ink: #1c2826;
-    --muted: #667370;
-    --line: #e0d9cb;
-    --accent: #0e6a5e;
-    --accent-ink: #ffffff;
-    --done: #dcefe7;
-    --done-ink: #0b5248;
-    --warn: #9a5b00;
-    --radius: 16px;
+    color-scheme: light;
+    --ink: #1B1464;
+    --paper: #FFFDF5;
+    --sun: #FFD23F;
+    --mint: #7EE0C9;
+    --pink: #FF5C8A;
+    --theme: var(--sun);
+    --soft: rgba(27, 20, 100, .62);
+    --display: "Karantina", "Heebo", system-ui, sans-serif;
+    --body: "Heebo", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #111615;
-      --card: #1a2120;
-      --ink: #e8efec;
-      --muted: #93a19d;
-      --line: #2a3533;
-      --accent: #58c7b2;
-      --accent-ink: #06211c;
-      --done: #16382f;
-      --done-ink: #a6e5d6;
-      --warn: #e3b05a;
-    }
-  }
+  body[data-w="B"] { --theme: var(--mint); }
+
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; background: var(--sun); overflow-x: hidden; }
   body {
-    margin: 0 auto;
-    max-width: 560px;
-    padding: 0 16px calc(130px + env(safe-area-inset-bottom));
-    background: var(--bg);
-    color: var(--ink);
-    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Hebrew", Arial, sans-serif;
+    margin: 0 auto; max-width: 540px;
+    padding: 0 16px calc(140px + env(safe-area-inset-bottom));
+    background: var(--theme); color: var(--ink);
+    font: 500 16px/1.4 var(--body);
+    transition: background-color .25s ease;
   }
   button, input, select, textarea { font: inherit; color: inherit; }
-  button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  button { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  :focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-  .top { display: flex; align-items: center; gap: 12px; padding: calc(18px + env(safe-area-inset-top)) 0 10px; }
-  .top h1 { margin: 0; font-size: 26px; line-height: 1.15; }
-  .top p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
-  .icon-btn {
-    margin-inline-start: auto; flex: none; width: 48px; height: 48px; border-radius: 14px;
-    border: 1px solid var(--line); background: var(--card); font-size: 22px; line-height: 1;
+  /* ---------- ראש הדף ---------- */
+  .hero { display: flex; align-items: center; gap: 14px; padding: calc(18px + env(safe-area-inset-top)) 0 6px; }
+  .hero-text { flex: 1; min-width: 0; }
+  .hero h1 { margin: 0; font: 700 76px/.82 var(--display); letter-spacing: .01em; }
+  .hero-date { margin: 8px 0 0; font-size: 15px; color: var(--soft); }
+  .hero-line { margin: 2px 0 0; font-size: 19px; font-weight: 900; }
+  .buddy { flex: none; width: 112px; height: 112px; padding: 0; border: 0; background: none; filter: drop-shadow(0 5px 0 var(--ink)); }
+  .buddy svg, .mini svg { display: block; width: 100%; height: 100%; }
+  .buddy.bump { animation: bump .35s ease; }
+  @keyframes bump { 40% { transform: scale(1.12) rotate(-6deg); } }
+
+  .meter { display: flex; gap: 8px; margin: 12px 0 14px; }
+  .meter-group { flex: 1; display: flex; gap: 3px; }
+  .meter i { flex: 1; height: 12px; border: 2.5px solid var(--ink); border-radius: 6px; background: transparent; }
+  .meter i.on { background: var(--ink); }
+
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tabs button {
+    min-height: 48px; border: 3px solid var(--ink); border-radius: 999px; background: transparent;
+    font-weight: 700; font-size: 16px;
   }
+  .tabs button[aria-selected="true"] { background: var(--ink); color: var(--theme); }
 
-  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: 14px; background: var(--line); }
-  .tabs button { min-height: 44px; border: 0; border-radius: 10px; background: transparent; font-weight: 600; color: var(--muted); }
-  .tabs button[aria-selected="true"] { background: var(--card); color: var(--ink); }
+  .sync { display: block; width: 100%; margin: 6px 0 0; padding: 8px 4px; border: 0; background: none; text-align: start; font-size: 14px; color: var(--soft); }
+  .sync.is-pending { color: var(--ink); font-weight: 700; text-decoration: underline; }
 
-  .sync {
-    display: block; width: 100%; margin: 10px 0 0; padding: 8px 4px; border: 0; background: transparent;
-    text-align: start; font-size: 14px; color: var(--muted);
+  /* ---------- כרטיסים ---------- */
+  .card {
+    position: relative; margin-top: 16px; padding: 14px;
+    background: var(--paper); border: 3px solid var(--ink); border-radius: 24px; box-shadow: 0 6px 0 var(--ink);
   }
-  .sync.is-pending { color: var(--warn); font-weight: 600; }
+  .ex-head { display: flex; align-items: center; gap: 14px; }
+  .sticker {
+    flex: none; width: 68px; height: 68px; display: grid; place-items: center; align-content: center;
+    background: var(--theme); border: 3px solid var(--ink); border-radius: 18px; transform: rotate(4deg);
+  }
+  .sticker small { font-size: 11px; font-weight: 700; line-height: 1.1; }
+  .sticker b { font: 900 32px/1 var(--body); }
+  .ex-text { flex: 1; min-width: 0; }
+  .ex-name { margin: 0; font-size: 20px; font-weight: 900; line-height: 1.15; text-wrap: balance; }
+  .ex-hint { margin: 4px 0 0; font-size: 14px; color: var(--soft); }
+  .card.is-complete .sticker { background: var(--ink); color: var(--theme); transform: rotate(-4deg); }
 
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin-top: 12px; }
-  .saved { background: var(--done); color: var(--done-ink); border-color: transparent; }
+  .row { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+
+  .weight { display: flex; align-items: stretch; border: 3px solid var(--ink); border-radius: 999px; overflow: hidden; background: var(--paper); }
+  .weight button { flex: none; width: 64px; height: 54px; border: 0; background: var(--theme); font-size: 30px; font-weight: 900; line-height: 1; }
+  .weight button:first-child { border-inline-end: 3px solid var(--ink); }
+  .weight button:last-child { border-inline-start: 3px solid var(--ink); }
+  .weight button:active { background: var(--pink); }
+  .weight label { flex: 1; display: flex; align-items: baseline; justify-content: center; gap: 4px; }
+  .weight input { width: 84px; height: 54px; border: 0; background: none; text-align: center; font: 900 30px/1 var(--body); -moz-appearance: textfield; appearance: textfield; }
+  .weight input::-webkit-outer-spin-button, .weight input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .weight span.unit { font-size: 14px; font-weight: 700; color: var(--soft); }
+
+  .sets { display: flex; justify-content: space-around; }
+  .set { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .coin {
+    width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--ink); background: var(--paper);
+    font: 900 26px/1 var(--body); display: grid; place-items: center; box-shadow: 0 4px 0 var(--ink);
+    transition: transform .08s ease, box-shadow .08s ease;
+  }
+  .coin:active { transform: translateY(4px); box-shadow: 0 0 0 var(--ink); }
+  .coin[aria-pressed="true"] { background: var(--ink); color: var(--theme); }
+  .coin.pop { animation: pop .3s ease; }
+  @keyframes pop { 50% { transform: scale(1.18) rotate(8deg); } }
+  .reps { display: flex; align-items: baseline; }
+  .reps select { border: 0; background: none; padding: 8px 0 4px; font-size: 16px; font-weight: 700; text-align: center; -webkit-appearance: none; appearance: none; }
+  .reps span { font-size: 13px; color: var(--soft); margin-inline-start: 2px; }
 
   .check-row {
-    display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; margin-top: 12px; padding: 10px 14px;
-    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); text-align: start;
+    display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; margin-top: 16px; padding: 10px 16px;
+    background: transparent; border: 3px dashed var(--ink); border-radius: 24px; text-align: start;
   }
-  .check-row .dot {
-    flex: none; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--muted);
-    display: grid; place-items: center; font-size: 16px; color: transparent;
-  }
-  .check-row b { display: block; font-size: 17px; }
-  .check-row small { display: block; color: var(--muted); font-size: 14px; }
-  .check-row[aria-pressed="true"] { background: var(--done); border-color: transparent; color: var(--done-ink); }
+  .check-row .dot { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--ink); display: grid; place-items: center; font-weight: 900; color: transparent; }
+  .check-row b { display: block; font-size: 18px; font-weight: 900; }
+  .check-row small { display: block; font-size: 14px; color: var(--soft); }
+  .check-row[aria-pressed="true"] { border-style: solid; background: var(--ink); color: var(--theme); }
   .check-row[aria-pressed="true"] small { color: inherit; opacity: .8; }
-  .check-row[aria-pressed="true"] .dot { background: var(--done-ink); border-color: var(--done-ink); color: var(--done); }
+  .check-row[aria-pressed="true"] .dot { border-color: var(--theme); color: var(--theme); }
 
-  .ex-head { display: flex; align-items: center; gap: 12px; }
-  .machine {
-    flex: none; width: 60px; height: 60px; border-radius: 14px; background: var(--accent); color: var(--accent-ink);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1;
-  }
-  .machine small { font-size: 11px; opacity: .85; margin-bottom: 3px; }
-  .machine b { font-size: 26px; font-variant-numeric: tabular-nums; }
-  .ex-text { min-width: 0; }
-  .ex-name { margin: 0; font-size: 18px; line-height: 1.25; text-wrap: balance; }
-  .ex-meta { margin: 3px 0 0; color: var(--muted); font-size: 14px; }
-  .count { margin-inline-start: auto; flex: none; font-size: 14px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .card.is-complete .count { color: var(--done-ink); }
-
-  .weight { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
-  .weight .lbl { font-size: 14px; color: var(--muted); margin-inline-end: auto; }
-  .weight input {
-    width: 96px; height: 48px; text-align: center; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums;
-    border: 1px solid var(--line); border-radius: 12px; background: var(--bg);
-  }
-  .step { width: 48px; height: 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); font-size: 24px; line-height: 1; }
-
-  .sets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-  .set { border: 1px solid var(--line); border-radius: 12px; background: var(--bg); overflow: hidden; }
-  .set-btn {
-    display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 52px;
-    border: 0; background: transparent; font-weight: 700;
-  }
-  .set-mark { opacity: .22; }
-  .reps { display: flex; align-items: center; justify-content: center; gap: 2px; padding: 2px 4px 4px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
-  .reps select { border: 0; background: transparent; padding: 8px 2px; font-size: 16px; font-weight: 700; color: var(--ink); }
-  .set.is-done { background: var(--done); border-color: transparent; color: var(--done-ink); }
-  .set.is-done .set-mark { opacity: 1; }
-  .set.is-done .reps { border-top-color: transparent; color: inherit; }
-  .set.is-done .reps select { color: inherit; }
-
-  .finish h2 { margin: 0 0 8px; font-size: 17px; }
+  /* ---------- סיום ---------- */
+  .finish h2, .past h2 { margin: 0 0 12px; font: 700 40px/.9 var(--display); }
   .feel { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-  .feel button { min-height: 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); font-size: 18px; font-weight: 700; }
-  .feel button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-  .scale { display: flex; justify-content: space-between; margin: 4px 2px 12px; font-size: 13px; color: var(--muted); }
-  textarea { width: 100%; min-height: 72px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); resize: vertical; }
+  .mini { padding: 4px; border: 3px solid transparent; border-radius: 18px; background: none; aspect-ratio: 1; }
+  .mini[aria-pressed="true"] { border-color: var(--ink); background: var(--theme); }
+  textarea { width: 100%; min-height: 70px; margin-top: 12px; padding: 10px 14px; border: 3px solid var(--ink); border-radius: 18px; background: var(--paper); resize: vertical; }
+  textarea::placeholder { color: var(--soft); }
   .primary {
-    width: 100%; min-height: 56px; margin-top: 12px; border: 0; border-radius: 14px;
-    background: var(--accent); color: var(--accent-ink); font-size: 18px; font-weight: 700;
+    width: 100%; min-height: 64px; margin-top: 14px; border: 3px solid var(--ink); border-radius: 999px;
+    background: var(--pink); font: 700 34px/1 var(--display); letter-spacing: .02em; box-shadow: 0 6px 0 var(--ink);
+    transition: transform .08s ease, box-shadow .08s ease;
   }
-  .flash { margin: 10px 0 0; color: var(--warn); font-weight: 600; min-height: 1.45em; }
+  .primary:active { transform: translateY(6px); box-shadow: 0 0 0 var(--ink); }
+  .flash { margin: 10px 0 0; font-weight: 700; min-height: 1.4em; }
 
-  .history { margin-top: 18px; color: var(--muted); }
-  .history summary { padding: 10px 2px; font-weight: 600; }
-  .history ul { list-style: none; margin: 0; padding: 0; }
-  .history li { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 8px; padding: 8px 2px; border-top: 1px solid var(--line); font-size: 15px; font-variant-numeric: tabular-nums; }
+  .saved { display: flex; align-items: center; gap: 14px; background: var(--ink); color: var(--paper); box-shadow: 0 6px 0 var(--pink); }
+  .saved .mini { flex: none; width: 84px; padding: 0; border: 0; }
+  .saved h2 { margin: 0; font: 700 48px/.85 var(--display); color: var(--theme); }
+  .saved p { margin: 6px 0 0; }
 
+  /* ---------- היסטוריה ---------- */
+  .past { margin-top: 34px; }
+  .past ul { list-style: none; margin: 0; padding: 0; }
+  .past li { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 0; border-top: 3px solid var(--ink); }
+  .past li:last-child { border-bottom: 3px solid var(--ink); }
+  .past .mini { flex: none; width: 40px; padding: 0; border: 0; }
+  .past .what { flex: 1; min-width: 0; }
+  .past .what b { display: block; font-weight: 900; }
+  .past .what small { font-size: 14px; color: var(--soft); }
+  .past button { min-height: 44px; padding: 0 14px; border: 3px solid var(--ink); border-radius: 999px; background: none; font-weight: 700; font-size: 14px; }
+  .past button.danger { background: var(--pink); }
+  .past .empty { margin: 0; color: var(--soft); }
+  .past .note { margin: 8px 0 0; font-size: 13px; color: var(--soft); }
+
+  /* ---------- שעון מנוחה ---------- */
   .rest {
-    position: fixed; inset-inline: 0; bottom: 0; z-index: 5; display: flex; align-items: center; gap: 12px;
-    padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--ink); color: var(--bg);
+    position: fixed; inset-inline: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 5;
+    max-width: 516px; margin: 0 auto; display: flex; align-items: center; gap: 14px; padding: 10px 18px;
+    background: var(--ink); color: var(--paper); border-radius: 999px; box-shadow: 0 6px 0 var(--pink);
   }
   .rest[hidden] { display: none; }
+  .rest-time { font: 900 38px/1 var(--body); color: var(--theme); min-width: 86px; font-variant-numeric: tabular-nums; }
   .rest-info { flex: 1; min-width: 0; }
-  .rest-label { font-size: 13px; opacity: .75; }
-  .rest-time { font-size: 28px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
-  .rest-track { height: 4px; margin-top: 6px; border-radius: 2px; background: rgba(128, 128, 128, .4); overflow: hidden; }
-  .rest-bar { height: 100%; background: currentColor; transform-origin: right center; }
-  .rest button { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid currentColor; background: transparent; color: inherit; font-weight: 600; }
+  .rest-label { font-size: 14px; font-weight: 700; }
+  .rest-track { height: 8px; margin-top: 6px; border-radius: 4px; background: rgba(255, 255, 255, .22); overflow: hidden; }
+  .rest-bar { height: 100%; background: var(--pink); transform-origin: right center; }
+  .rest button { min-height: 44px; padding: 0 16px; border: 2.5px solid var(--paper); border-radius: 999px; background: none; color: inherit; font-weight: 700; }
 
-  dialog { width: min(92vw, 480px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: var(--ink); padding: 18px; }
-  dialog::backdrop { background: rgba(0, 0, 0, .5); }
-  dialog h2 { margin: 0 0 6px; font-size: 20px; }
-  dialog p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
-  dialog input { width: 100%; height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-size: 14px; }
+  /* ---------- הגדרות ---------- */
+  .gear { display: block; margin: 26px auto 0; min-height: 44px; padding: 0 16px; border: 0; background: none; font-size: 14px; color: var(--soft); text-decoration: underline; }
+  dialog { width: min(92vw, 480px); border: 3px solid var(--ink); border-radius: 24px; background: var(--paper); color: var(--ink); padding: 20px; box-shadow: 0 6px 0 var(--ink); }
+  dialog::backdrop { background: rgba(27, 20, 100, .55); }
+  dialog h2 { margin: 0 0 6px; font: 700 40px/.9 var(--display); }
+  dialog p { margin: 0 0 12px; font-size: 15px; color: var(--soft); }
+  dialog input { width: 100%; height: 50px; padding: 0 14px; border: 3px solid var(--ink); border-radius: 999px; background: #fff; font-size: 14px; }
   .dlg-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .dlg-row button { flex: 1; min-height: 46px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); font-weight: 600; }
-  .dlg-row .go { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-  #testResult { min-height: 1.45em; margin: 10px 0 0; font-weight: 600; color: var(--ink); }
+  .dlg-row button { flex: 1; min-height: 48px; border: 3px solid var(--ink); border-radius: 999px; background: none; font-weight: 700; }
+  .dlg-row .go { background: var(--ink); color: var(--sun); }
+  #testResult { min-height: 1.4em; margin: 10px 0 0; font-weight: 700; color: var(--ink); }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .set, .check-row, .feel button { transition: background-color .15s ease; }
+  /* ---------- קונפטי ---------- */
+  .confetti { position: fixed; top: -20px; z-index: 9; width: 12px; height: 18px; border: 2px solid var(--ink); border-radius: 4px; pointer-events: none; animation: fall var(--t) cubic-bezier(.3, .5, .6, 1) forwards; }
+  @keyframes fall { to { transform: translate(var(--dx), 105vh) rotate(var(--rot)); } }
+
+  @media (max-width: 380px) {
+    .hero h1 { font-size: 64px; }
+    .buddy { width: 92px; height: 92px; }
+    .coin { width: 58px; height: 58px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 </style>
 </head>
 <body>
 
-<header class="top">
-  <div>
+<header class="hero">
+  <div class="hero-text">
     <h1 id="title">אימון</h1>
-    <p id="subtitle"></p>
+    <p class="hero-date" id="date"></p>
+    <p class="hero-line" id="line" aria-live="polite"></p>
   </div>
-  <button type="button" class="icon-btn" id="openSettings" aria-label="הגדרות חיבור לגיליון">⚙</button>
+  <div class="buddy" id="buddy" aria-hidden="true"></div>
 </header>
 
+<div class="meter" id="meter" aria-hidden="true"></div>
+
 <nav class="tabs" role="tablist" aria-label="בחירת אימון">
-  <button type="button" role="tab" data-tab="A">אימון א׳ · שני</button>
-  <button type="button" role="tab" data-tab="B">אימון ב׳ · שישי</button>
+  <button type="button" role="tab" data-tab="A">אימון א׳, יום שני</button>
+  <button type="button" role="tab" data-tab="B">אימון ב׳, יום שישי</button>
 </nav>
 
 <button type="button" class="sync" id="sync" role="status"></button>
 
 <main id="app"></main>
+<section class="past" id="past" aria-labelledby="pastTitle"></section>
+
+<button type="button" class="gear" id="openSettings">הגדרות חיבור לגיליון</button>
 
 <div class="rest" id="rest" hidden>
+  <div class="rest-time" id="restTime" aria-live="off">1:30</div>
   <div class="rest-info">
-    <div class="rest-label">מנוחה בין סטים</div>
-    <div class="rest-time" id="restTime" aria-live="off">1:30</div>
+    <div class="rest-label" id="restLabel">נושמים</div>
     <div class="rest-track"><div class="rest-bar" id="restBar"></div></div>
   </div>
   <button type="button" id="restSkip">דלג</button>
@@ -213,52 +248,46 @@
 
   /* ---------- התוכנית ---------- */
   const REST_SECONDS = 90;
-
   const ABS = { id: 'abs', name: 'בטן', machine: 16, repsMin: 12, repsMax: 15, start: null };
-
   const PLAN = {
     A: {
-      title: 'אימון א׳', short: 'א׳', day: 1, dayName: 'יום שני',
+      title: 'אימון א׳', short: 'א׳', day: 1, color: '#FFD23F',
       exercises: [
-        { id: 'leg_press',      name: 'לחיצת רגליים',     machine: 10, repsMin: 10, repsMax: 12, start: 32 },
-        { id: 'chest_press',    name: 'לחיצת חזה',        machine: 5,  repsMin: 10, repsMax: 12, start: 20 },
-        { id: 'lat_pulldown',   name: 'משיכה מטה – גב',   machine: 11, repsMin: 10, repsMax: 12, start: 35 },
-        { id: 'shoulder_press', name: 'לחיצת כתפיים',     machine: 4,  repsMin: 10, repsMax: 12, start: 16 },
+        { id: 'leg_press',      name: 'לחיצת רגליים',   machine: 10, repsMin: 10, repsMax: 12, start: 32 },
+        { id: 'chest_press',    name: 'לחיצת חזה',      machine: 5,  repsMin: 10, repsMax: 12, start: 20 },
+        { id: 'lat_pulldown',   name: 'משיכה מטה, גב',  machine: 11, repsMin: 10, repsMax: 12, start: 35 },
+        { id: 'shoulder_press', name: 'לחיצת כתפיים',   machine: 4,  repsMin: 10, repsMax: 12, start: 16 },
         ABS
       ]
     },
     B: {
-      title: 'אימון ב׳', short: 'ב׳', day: 5, dayName: 'יום שישי',
+      title: 'אימון ב׳', short: 'ב׳', day: 5, color: '#7EE0C9',
       exercises: [
         { id: 'leg_extension', name: 'הרמת רגליים (פשיטת ברכיים)',  machine: 1,  repsMin: 10, repsMax: 12, start: 27 },
         { id: 'leg_curl',      name: 'הורדת רגליים (כפיפת ברכיים)', machine: 2,  repsMin: 10, repsMax: 12, start: 25 },
         { id: 'incline_press', name: 'לחיצת חזה בשיפוע',            machine: 13, repsMin: 10, repsMax: 12, start: 15 },
-        { id: 'seated_row',    name: 'חתירה כנגד מכונה – גב',       machine: 9,  repsMin: 10, repsMax: 12, start: 30 },
+        { id: 'seated_row',    name: 'חתירה כנגד מכונה, גב',        machine: 9,  repsMin: 10, repsMax: 12, start: 30 },
         ABS
       ]
     }
   };
-
+  const SHORT_TO_KEY = { 'א׳': 'A', 'ב׳': 'B' };
   const STEPS = {
-    warmup:  { title: 'חימום',   note: '5–10 דקות הליכה מהירה או אופניים' },
-    cardio:  { title: 'אירובי',  note: '15 דקות, מתנשף אבל עדיין מסוגל לדבר' },
-    stretch: { title: 'מתיחות',  note: '5 דקות' }
+    warmup:  { title: 'חימום',  note: '5 עד 10 דקות הליכה מהירה או אופניים' },
+    cardio:  { title: 'אירובי', note: '15 דקות, מתנשף אבל עדיין מסוגל לדבר' },
+    stretch: { title: 'מתיחות', note: '5 דקות' }
   };
+  const FEEL = [null, -0.6, -0.05, 0.35, 0.7, 1];
+  const FEEL_LABEL = [null, 'חלש', 'ככה ככה', 'בסדר', 'טוב', 'מצוין'];
 
   /* ---------- אחסון בטלפון ---------- */
   const store = {
     get(key, fallback) {
-      try {
-        const v = localStorage.getItem('gym.' + key);
-        return v === null ? fallback : JSON.parse(v);
-      } catch (e) { return fallback; }
+      try { const v = localStorage.getItem('gym.' + key); return v === null ? fallback : JSON.parse(v); }
+      catch (e) { return fallback; }
     },
-    set(key, value) {
-      try { localStorage.setItem('gym.' + key, JSON.stringify(value)); } catch (e) { /* ממשיכים בלי שמירה */ }
-    },
-    del(key) {
-      try { localStorage.removeItem('gym.' + key); } catch (e) { /* כנ"ל */ }
-    }
+    set(key, value) { try { localStorage.setItem('gym.' + key, JSON.stringify(value)); } catch (e) { /* ממשיכים בלי שמירה */ } },
+    del(key) { try { localStorage.removeItem('gym.' + key); } catch (e) { /* כנ"ל */ } }
   };
 
   const $ = (sel, root) => (root || document).querySelector(sel);
@@ -267,23 +296,44 @@
   const dayKey = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
   const validApi = url => /^https:\/\/script\.google\.com\/.+\/exec$/.test(url || '');
 
+  /* ---------- הפרצוף ---------- */
+  // mood: מ-‎-1 (עצוב) עד 1 (חיוך מלא)
+  function face(mood) {
+    const INK = '#1B1464';
+    const grin = mood >= 1;
+    const eyes = grin
+      ? '<path d="M26 45 Q34 34 42 45 M58 45 Q66 34 74 45" fill="none" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/>'
+      : '<circle cx="34" cy="42" r="5.5" fill="' + INK + '"/><circle cx="66" cy="42" r="5.5" fill="' + INK + '"/>';
+    const mouth = grin
+      ? '<path d="M29 58 Q50 90 71 58 Z" fill="' + INK + '" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/><path d="M40 72 Q50 80 60 72 Q50 68 40 72 Z" fill="#FF5C8A"/>'
+      : '<path d="M33 65 Q50 ' + (65 + mood * 24).toFixed(1) + ' 67 65" fill="none" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/>';
+    const cheeks = Math.max(0, Math.min(1, mood));
+    return '<svg viewBox="0 0 100 100" focusable="false">' +
+      '<circle cx="50" cy="50" r="46" fill="#FFFDF5" stroke="' + INK + '" stroke-width="5"/>' +
+      '<g fill="#FF5C8A" opacity="' + cheeks.toFixed(2) + '"><circle cx="22" cy="58" r="8"/><circle cx="78" cy="58" r="8"/></g>' +
+      eyes + mouth + '</svg>';
+  }
+
   /* ---------- מצב ---------- */
   let api = store.get('api', '');
   let last = store.get('last', {});      // המשקל והחזרות האחרונים לכל תרגיל
-  let queue = store.get('queue', []);    // אימונים שעוד לא נשלחו לגיליון
-  let log = store.get('log', []);        // אימונים אחרונים, לתצוגה
+  let queue = store.get('queue', []);    // פעולות שעוד לא הגיעו לגיליון
+  let log = store.get('log', []);        // אימונים קודמים, לתצוגה
   let draft = store.get('draft', null);  // האימון הנוכחי
-  let savedNote = '';
+  let saved = null;
   let syncError = '';
   let flushing = false;
+  let confirmId = null;
 
-  // קישור הגדרה חד-פעמי: ‎#api=<כתובת>
   const hashMatch = location.hash.match(/^#api=(.+)$/);
   if (hashMatch) {
     const fromHash = decodeURIComponent(hashMatch[1]);
     if (validApi(fromHash)) { api = fromHash; store.set('api', api); }
     window.history.replaceState(null, '', location.pathname + location.search);
   }
+
+  // רשומות ישנות בלי מזהה מקבלות מזהה מקומי, כדי שאפשר יהיה למחוק אותן
+  log.forEach(h => { if (!h.id) h.id = 'local-' + h.date; });
 
   function defaultWorkout() {
     const d = new Date().getDay();
@@ -301,15 +351,11 @@
     };
   }
 
-  const anySets = d => Object.keys(d.sets).some(k => d.sets[k].some(r => r != null));
-  const hasProgress = d => anySets(d) || d.warmup || d.cardio || d.stretch || !!d.notes;
-
+  const setsDone = d => Object.keys(d.sets).reduce((n, k) => n + d.sets[k].filter(r => r != null).length, 0);
+  const hasProgress = d => setsDone(d) > 0 || d.warmup || d.cardio || d.stretch || !!d.notes;
   function touch() { draft.touchedAt = Date.now(); store.set('draft', draft); }
   function begin() { if (!draft.startedAt) draft.startedAt = Date.now(); }
-
-  function findExercise(id) {
-    return PLAN[draft.workout].exercises.find(ex => ex.id === id);
-  }
+  const findExercise = id => PLAN[draft.workout].exercises.find(ex => ex.id === id);
 
   function currentWeight(ex) {
     if (draft.weights[ex.id] !== undefined) return draft.weights[ex.id];
@@ -337,19 +383,18 @@
   }
 
   function commit(session) {
-    session.exercises.forEach(x => { last[x.code] = { weight: x.weight, sets: x.sets, date: session.date }; });
+    session.exercises.forEach(x => { last[x.code] = { weight: x.weight, sets: x.sets, date: session.date, sid: session.id }; });
     store.set('last', last);
-    log.unshift({ date: session.date, workout: session.workoutKey, durationMin: session.durationMin });
-    log = log.slice(0, 30);
+    log.unshift({ id: session.id, date: session.date, workout: session.workoutKey, durationMin: session.durationMin, feeling: session.feeling });
+    log = log.slice(0, 40);
     store.set('log', log);
     queue.push(session);
-    queue = queue.slice(-50);
+    queue = queue.slice(-60);
     store.set('queue', queue);
   }
 
-  // אימון מיום קודם שלא נסגר: שומרים אותו כדי שלא יאבד
   if (draft && draft.day !== dayKey(new Date())) {
-    if (anySets(draft)) commit(finalize(draft, draft.touchedAt || Date.now()));
+    if (setsDone(draft) > 0) commit(finalize(draft, draft.touchedAt || Date.now()));
     draft = null;
     store.del('draft');
   }
@@ -360,22 +405,25 @@
     if (flushing || !api || !queue.length) { paintSync(); return; }
     flushing = true;
     paintSync();
-    try {
-      while (queue.length) {
-        const res = await fetch(api, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(queue[0])
-        });
+    // כל פעולה נשלחת בנפרד: פעולה שהגיליון דחה נשארת בתור ולא חוסמת את הבאות
+    const kept = [];
+    let offline = false;
+    syncError = '';
+    const sentDuring = queue.slice();
+    for (const op of sentDuring) {
+      if (offline) { kept.push(op); continue; }
+      try {
+        const res = await fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(op) });
         const data = await res.json();
-        if (!data || !data.ok) throw new Error((data && data.error) || 'שגיאה בשמירה');
-        queue.shift();
-        store.set('queue', queue);
+        if (!data || !data.ok) { kept.push(op); syncError = (data && data.error) || 'שגיאה בשמירה'; }
+      } catch (err) {
+        offline = true;
+        kept.push(op);
+        syncError = String((err && err.message) || err);
       }
-      syncError = '';
-    } catch (err) {
-      syncError = String((err && err.message) || err);
     }
+    queue = kept.concat(queue.filter(q => kept.indexOf(q) < 0 && sentDuring.indexOf(q) < 0));
+    store.set('queue', queue);
     flushing = false;
     paintSync();
   }
@@ -383,8 +431,7 @@
   async function pullLast() {
     if (!api) return;
     try {
-      const res = await fetch(api + '?action=last');
-      const data = await res.json();
+      const data = await (await fetch(api + '?action=last')).json();
       if (!data || !data.ok || !data.last) return;
       let changed = false;
       Object.keys(data.last).forEach(code => {
@@ -392,11 +439,25 @@
         const local = last[code];
         if (!local || (remote.date && remote.date > (local.date || ''))) { last[code] = remote; changed = true; }
       });
-      if (changed) {
-        store.set('last', last);
-        if (!hasProgress(draft)) render();
-      }
-    } catch (e) { /* אין קליטה – ממשיכים עם מה ששמור בטלפון */ }
+      if (changed) { store.set('last', last); if (!hasProgress(draft)) render(); }
+    } catch (e) { /* אין קליטה: ממשיכים עם מה ששמור בטלפון */ }
+  }
+
+  async function pullHistory() {
+    if (!api) return;
+    try {
+      const data = await (await fetch(api + '?action=history')).json();
+      if (!data || !data.ok || !Array.isArray(data.history)) return;
+      const deleting = queue.filter(q => q.action === 'delete').map(q => q.id);
+      const waiting = queue.filter(q => !q.action).map(q => q.id);
+      const remote = data.history
+        .filter(h => deleting.indexOf(h.id) < 0)
+        .map(h => ({ id: h.id, date: h.date, workout: SHORT_TO_KEY[h.workout] || h.workout, durationMin: h.durationMin, feeling: h.feeling }));
+      const local = log.filter(h => waiting.indexOf(h.id) >= 0 && !remote.some(r => r.id === h.id));
+      log = local.concat(remote).sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 40);
+      store.set('log', log);
+      renderPast();
+    } catch (e) { /* כנ"ל */ }
   }
 
   function paintSync() {
@@ -405,112 +466,139 @@
     let pending = false;
     if (!api) text = 'נשמר בטלפון בלבד. לחיבור לגיליון לחץ כאן.';
     else if (flushing) text = 'מסנכרן עם הגיליון…';
-    else if (queue.length) {
-      pending = true;
-      text = (queue.length === 1 ? 'אימון אחד ממתין' : queue.length + ' אימונים ממתינים') + ' לסנכרון. לחץ לניסיון חוזר.';
-    } else text = 'מחובר לגיליון ✓';
+    else if (queue.length) { pending = true; text = 'יש שינויים שעוד לא הגיעו לגיליון. לחץ לניסיון חוזר.'; }
+    else text = 'מחובר לגיליון ✓';
     el.textContent = text;
     el.title = pending && syncError ? syncError : '';
     el.classList.toggle('is-pending', pending);
   }
 
   /* ---------- תצוגה ---------- */
+  function paintHero(bump) {
+    const w = PLAN[draft.workout];
+    const total = w.exercises.length * 3;
+    const done = setsDone(draft);
+    const p = done / total;
+    $('#title').textContent = w.title;
+    $('#date').textContent = new Date().toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'long' });
+    let line;
+    if (done === 0) line = 'יאללה, מתחילים';
+    else if (done === total) line = 'כל הסטים בוצעו';
+    else line = done + ' מתוך ' + total + ' סטים' + (p >= 0.66 ? ', עוד קצת' : '');
+    $('#line').textContent = line;
+    const buddy = $('#buddy');
+    buddy.innerHTML = face(done === total ? 1 : p * 0.9);
+    if (bump) { buddy.classList.remove('bump'); void buddy.offsetWidth; buddy.classList.add('bump'); }
+    $('#meter').innerHTML = w.exercises.map(ex => {
+      const s = draft.sets[ex.id] || [];
+      return '<span class="meter-group">' + [0, 1, 2].map(i => '<i class="' + (s[i] != null ? 'on' : '') + '"></i>').join('') + '</span>';
+    }).join('');
+  }
+
   function stepRow(key) {
     const s = STEPS[key];
     return '<button type="button" class="check-row" data-act="toggle" data-k="' + key + '" aria-pressed="' + (draft[key] ? 'true' : 'false') + '">' +
-      '<span class="dot" aria-hidden="true">✓</span>' +
-      '<span><b>' + s.title + '</b><small>' + s.note + '</small></span></button>';
+      '<span class="dot" aria-hidden="true">✓</span><span><b>' + s.title + '</b><small>' + s.note + '</small></span></button>';
   }
 
   function hint(ex) {
     const l = last[ex.id];
     if (!l) return ex.start != null ? 'משקל פתיחה מוצע: ' + ex.start + ' ק״ג' : 'מתחילים קל';
     const reps = (l.sets || []).filter(r => r != null);
-    const weight = l.weight != null ? l.weight + ' ק״ג' : 'בלי משקל';
     const full = reps.length === 3 && reps.every(r => r >= ex.repsMax);
-    return 'פעם קודמת: ' + weight + (reps.length ? ' · ' + reps.join(', ') : '') + (full ? ' – אפשר להעלות מעט' : '');
+    return 'פעם קודמת: ' + (l.weight != null ? l.weight + ' ק״ג' : 'בלי משקל') + (reps.length ? ', חזרות ' + reps.join(' ') : '') + (full ? '. אפשר להעלות' : '');
   }
 
   function exerciseCard(ex) {
     const sets = draft.sets[ex.id] || [null, null, null];
     const done = sets.filter(r => r != null).length;
     const weight = currentWeight(ex);
-    let options = '';
-    const cells = [0, 1, 2].map(i => {
+    const coins = [0, 1, 2].map(i => {
       const isDone = sets[i] != null;
       const value = isDone ? sets[i] : ex.repsMax;
-      options = '';
+      let options = '';
       for (let r = 4; r <= 20; r++) options += '<option' + (r === value ? ' selected' : '') + '>' + r + '</option>';
-      return '<div class="set' + (isDone ? ' is-done' : '') + '">' +
-        '<button type="button" class="set-btn" data-act="set" data-ex="' + ex.id + '" data-i="' + i + '" aria-pressed="' + (isDone ? 'true' : 'false') + '">' +
-          '<span>סט ' + (i + 1) + '</span><span class="set-mark" aria-hidden="true">✓</span></button>' +
-        '<label class="reps"><span class="sr">חזרות בסט ' + (i + 1) + '</span>' +
-          '<select data-act="reps" data-ex="' + ex.id + '" data-i="' + i + '">' + options + '</select><span aria-hidden="true">חזרות</span></label>' +
+      return '<div class="set">' +
+        '<button type="button" class="coin" data-act="set" data-ex="' + ex.id + '" data-i="' + i + '" aria-pressed="' + (isDone ? 'true' : 'false') + '" aria-label="סט ' + (i + 1) + '">' + (isDone ? '✓' : i + 1) + '</button>' +
+        '<label class="reps"><span class="sr">חזרות בסט ' + (i + 1) + '</span><select data-act="reps" data-ex="' + ex.id + '" data-i="' + i + '">' + options + '</select><span aria-hidden="true">חזרות</span></label>' +
         '</div>';
     }).join('');
 
     return '<section class="card' + (done === 3 ? ' is-complete' : '') + '" data-card="' + ex.id + '">' +
       '<div class="ex-head">' +
-        '<div class="machine"><small>מכונה</small><b>' + ex.machine + '</b></div>' +
-        '<div class="ex-text"><h2 class="ex-name">' + esc(ex.name) + '</h2>' +
-          '<p class="ex-meta">3 סטים · ' + ex.repsMin + '–' + ex.repsMax + ' חזרות</p></div>' +
-        '<span class="count" aria-label="' + done + ' מתוך 3 סטים">' + done + '/3</span>' +
+        '<div class="sticker"><small>מכונה</small><b>' + ex.machine + '</b></div>' +
+        '<div class="ex-text"><h2 class="ex-name">' + esc(ex.name) + '</h2><p class="ex-hint">' + esc(hint(ex)) + '</p></div>' +
       '</div>' +
-      '<div class="weight">' +
-        '<span class="lbl">' + esc(hint(ex)) + '</span>' +
-        '<button type="button" class="step" data-act="step" data-ex="' + ex.id + '" data-d="-1" aria-label="להוריד קילו">−</button>' +
-        '<label><span class="sr">משקל בק״ג</span>' +
-          '<input type="number" inputmode="decimal" step="0.5" min="0" data-act="weight" data-ex="' + ex.id + '" value="' + (weight != null ? weight : '') + '" placeholder="ק״ג"></label>' +
-        '<button type="button" class="step" data-act="step" data-ex="' + ex.id + '" data-d="1" aria-label="להוסיף קילו">+</button>' +
+      '<div class="row">' +
+        '<div class="weight">' +
+          '<button type="button" data-act="step" data-ex="' + ex.id + '" data-d="1" aria-label="להוסיף קילו">+</button>' +
+          '<label><span class="sr">משקל בק״ג</span><input type="number" inputmode="decimal" step="0.5" min="0" data-act="weight" data-ex="' + ex.id + '" value="' + (weight != null ? weight : '') + '" placeholder="0"><span class="unit" aria-hidden="true">ק״ג</span></label>' +
+          '<button type="button" data-act="step" data-ex="' + ex.id + '" data-d="-1" aria-label="להוריד קילו">−</button>' +
+        '</div>' +
+        '<div class="sets">' + coins + '</div>' +
       '</div>' +
-      '<div class="sets">' + cells + '</div>' +
     '</section>';
   }
 
   function finishBlock() {
     let feel = '';
     for (let v = 1; v <= 5; v++) {
-      feel += '<button type="button" data-act="feel" data-v="' + v + '" aria-pressed="' + (draft.feeling === v ? 'true' : 'false') + '">' + v + '</button>';
+      feel += '<button type="button" class="mini" data-act="feel" data-v="' + v + '" aria-pressed="' + (draft.feeling === v ? 'true' : 'false') + '" aria-label="' + FEEL_LABEL[v] + '">' + face(FEEL[v]) + '</button>';
     }
     return '<section class="card finish">' +
-      '<h2 id="feelTitle">איך ההרגשה אחרי האימון?</h2>' +
+      '<h2 id="feelTitle">איך ההרגשה?</h2>' +
       '<div class="feel" role="group" aria-labelledby="feelTitle">' + feel + '</div>' +
-      '<div class="scale"><span>1 – חלש</span><span>5 – מצוין</span></div>' +
       '<label class="sr" for="notes">הערות</label>' +
-      '<textarea id="notes" data-act="notes" placeholder="הערות (לא חובה)"></textarea>' +
+      '<textarea id="notes" data-act="notes" placeholder="הערות, אם יש"></textarea>' +
       '<button type="button" class="primary" data-act="finish">סיום ושמירה</button>' +
       '<p class="flash" id="flash" role="alert"></p>' +
     '</section>';
   }
 
-  function historyBlock() {
-    if (!log.length) return '';
-    const items = log.slice(0, 8).map(h => {
-      const date = new Date(h.date).toLocaleDateString('he-IL', { weekday: 'short', day: 'numeric', month: 'numeric' });
-      const title = PLAN[h.workout] ? PLAN[h.workout].title : h.workout;
-      return '<li><span>' + esc(date) + '</span><span>' + esc(title) + '</span><span>' +
-        (h.durationMin != null ? esc(h.durationMin) + ' דק׳' : '') + '</span></li>';
-    }).join('');
-    return '<details class="history"><summary>אימונים אחרונים</summary><ul>' + items + '</ul></details>';
-  }
-
   function render() {
-    const w = PLAN[draft.workout];
-    $('#title').textContent = w.title;
-    $('#subtitle').textContent = new Date().toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'long' });
+    document.body.dataset.w = draft.workout;
+    const meta = $('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', PLAN[draft.workout].color);
+    document.documentElement.style.background = PLAN[draft.workout].color;
     document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === draft.workout ? 'true' : 'false'));
+    paintHero(false);
 
+    const w = PLAN[draft.workout];
     const parts = [];
-    if (savedNote) parts.push('<div class="card saved" role="status"><strong>האימון נשמר.</strong> ' + esc(savedNote) + '</div>');
+    if (saved) {
+      parts.push('<div class="card saved" role="status"><span class="mini">' + face(1) + '</span>' +
+        '<div><h2>כל הכבוד</h2><p>האימון נשמר: ' + saved.sets + ' סטים, ' + saved.minutes + ' דקות.</p></div></div>');
+    }
     parts.push(stepRow('warmup'));
     w.exercises.forEach(ex => parts.push(exerciseCard(ex)));
     parts.push(stepRow('cardio'));
     parts.push(stepRow('stretch'));
     parts.push(finishBlock());
-    parts.push(historyBlock());
     $('#app').innerHTML = parts.join('');
     $('#notes').value = draft.notes || '';
+    renderPast();
     paintSync();
+  }
+
+  function renderPast() {
+    let body;
+    if (!log.length) {
+      body = '<p class="empty">עוד אין כאן אימונים. הראשון יופיע אחרי "סיום ושמירה".</p>';
+    } else {
+      body = '<ul>' + log.slice(0, 12).map(h => {
+        const date = new Date(h.date).toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'numeric' });
+        const title = PLAN[h.workout] ? PLAN[h.workout].title : h.workout;
+        const mood = h.feeling ? FEEL[h.feeling] : 0.35;
+        const actions = confirmId === h.id
+          ? '<button type="button" class="danger" data-past="yes" data-id="' + esc(h.id) + '">למחוק</button><button type="button" data-past="no">ביטול</button>'
+          : '<button type="button" data-past="ask" data-id="' + esc(h.id) + '" aria-label="מחיקת האימון מ' + esc(date) + '">מחיקה</button>';
+        return '<li><span class="mini" aria-hidden="true">' + face(mood) + '</span>' +
+          '<span class="what"><b>' + esc(title) + '</b><small>' + esc(date) + (h.durationMin != null ? ', ' + esc(h.durationMin) + ' דק׳' : '') + '</small></span>' +
+          actions + '</li>';
+      }).join('') + '</ul>' +
+      '<p class="note">מחיקה מוחקת את האימון גם מהגיליון, ואי אפשר לשחזר אותה.</p>';
+    }
+    $('#past').innerHTML = '<h2 id="pastTitle">אימונים קודמים</h2>' + body;
   }
 
   function refreshCard(exId) {
@@ -523,9 +611,9 @@
     const ex = findExercise(exId);
     if (!ex) return;
     const sets = draft.sets[exId] || (draft.sets[exId] = [null, null, null]);
-    if (sets[i] == null) {
-      const sel = $('[data-card="' + exId + '"] select[data-i="' + i + '"]');
-      sets[i] = Number(sel.value);
+    const marking = sets[i] == null;
+    if (marking) {
+      sets[i] = Number($('[data-card="' + exId + '"] select[data-i="' + i + '"]').value);
       if (draft.weights[exId] === undefined) draft.weights[exId] = currentWeight(ex);
       begin();
       startRest();
@@ -534,34 +622,70 @@
     }
     touch();
     refreshCard(exId);
+    if (marking) {
+      const coin = $('[data-card="' + exId + '"] .coin[data-i="' + i + '"]');
+      if (coin) coin.classList.add('pop');
+    }
+    paintHero(marking);
   }
 
   function stepWeight(exId, delta) {
     const ex = findExercise(exId);
     if (!ex) return;
-    const base = currentWeight(ex) || 0;
-    const next = Math.max(0, Math.round((base + delta) * 2) / 2);
+    const next = Math.max(0, Math.round(((currentWeight(ex) || 0) + delta) * 2) / 2);
     draft.weights[exId] = next;
     touch();
     const input = $('[data-card="' + exId + '"] input[data-act="weight"]');
     if (input) input.value = next;
   }
 
-  function finish() {
-    if (!anySets(draft)) {
-      $('#flash').textContent = 'עוד לא סומן אף סט.';
-      return;
+  function confetti() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const colors = ['#FF5C8A', '#FFD23F', '#7EE0C9', '#FFFDF5', '#1B1464'];
+    for (let i = 0; i < 44; i++) {
+      const el = document.createElement('span');
+      el.className = 'confetti';
+      el.style.left = (Math.random() * 100) + 'vw';
+      el.style.background = colors[i % colors.length];
+      el.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px');
+      el.style.setProperty('--rot', (Math.random() * 900 - 450) + 'deg');
+      el.style.setProperty('--t', (1.4 + Math.random() * 1.4) + 's');
+      el.style.animationDelay = (Math.random() * 0.35) + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 3400);
     }
+  }
+
+  function finish() {
+    if (setsDone(draft) === 0) { $('#flash').textContent = 'עוד לא סומן אף סט.'; return; }
     stopRest(false);
     const session = finalize(draft, Date.now());
     commit(session);
-    const setCount = session.exercises.reduce((n, x) => n + x.sets.filter(r => r != null).length, 0);
-    savedNote = setCount + ' סטים, ' + session.durationMin + ' דקות.';
+    saved = { sets: session.exercises.reduce((n, x) => n + x.sets.filter(r => r != null).length, 0), minutes: session.durationMin };
     draft = newDraft(defaultWorkout());
     store.set('draft', draft);
     render();
     window.scrollTo(0, 0);
+    confetti();
+    if (navigator.vibrate) navigator.vibrate([80, 60, 80, 60, 200]);
     flushQueue();
+  }
+
+  function deleteSession(id) {
+    const entry = log.find(h => h.id === id);
+    log = log.filter(h => h.id !== id);
+    store.set('log', log);
+    const waiting = queue.findIndex(q => !q.action && q.id === id);
+    if (waiting >= 0) queue.splice(waiting, 1);
+    else if (api && id.indexOf('local-') !== 0) queue.push({ action: 'delete', id: id });
+    store.set('queue', queue);
+    Object.keys(last).forEach(code => {
+      if (last[code].sid === id || (entry && last[code].date === entry.date)) delete last[code];
+    });
+    store.set('last', last);
+    confirmId = null;
+    if (hasProgress(draft)) renderPast(); else render();
+    Promise.resolve(flushQueue()).then(pullLast);
   }
 
   const app = $('#app');
@@ -596,13 +720,16 @@
 
   app.addEventListener('input', function (e) {
     const el = e.target;
-    if (el.dataset.act === 'weight') {
-      draft.weights[el.dataset.ex] = el.value === '' ? null : Number(el.value);
-      touch();
-    } else if (el.dataset.act === 'notes') {
-      draft.notes = el.value;
-      touch();
-    }
+    if (el.dataset.act === 'weight') { draft.weights[el.dataset.ex] = el.value === '' ? null : Number(el.value); touch(); }
+    else if (el.dataset.act === 'notes') { draft.notes = el.value; touch(); }
+  });
+
+  $('#past').addEventListener('click', function (e) {
+    const el = e.target.closest('button[data-past]');
+    if (!el) return;
+    if (el.dataset.past === 'ask') { confirmId = el.dataset.id; renderPast(); }
+    else if (el.dataset.past === 'no') { confirmId = null; renderPast(); }
+    else if (el.dataset.past === 'yes') deleteSession(el.dataset.id);
   });
 
   document.querySelectorAll('[data-tab]').forEach(function (b) {
@@ -611,21 +738,20 @@
       if (key === draft.workout) return;
       if (hasProgress(draft) && !confirm('להחליף אימון? הסימונים של האימון הנוכחי יימחקו.')) return;
       stopRest(false);
-      savedNote = '';
+      saved = null;
       draft = newDraft(key);
       store.set('draft', draft);
       render();
     });
   });
 
-  $('#sync').addEventListener('click', function () {
-    if (!api) openSettings(); else flushQueue();
-  });
+  $('#sync').addEventListener('click', function () { if (!api) openSettings(); else flushQueue(); });
 
   /* ---------- שעון מנוחה ---------- */
   const restEl = $('#rest');
   const restTime = $('#restTime');
   const restBar = $('#restBar');
+  const restLabel = $('#restLabel');
   let restEnd = 0;
   let restTimer = null;
 
@@ -635,23 +761,22 @@
     restTime.textContent = Math.floor(left / 60) + ':' + pad(left % 60);
     restBar.style.transform = 'scaleX(' + Math.min(1, left / REST_SECONDS) + ')';
   }
-
   function startRest() {
     restEnd = Date.now() + REST_SECONDS * 1000;
+    restLabel.textContent = 'נושמים';
     restEl.hidden = false;
     tick();
     if (!restTimer) restTimer = setInterval(tick, 250);
   }
-
   function stopRest(finished) {
     if (restTimer) { clearInterval(restTimer); restTimer = null; }
     if (!finished) { restEl.hidden = true; return; }
-    restTime.textContent = 'ממשיכים';
+    restTime.textContent = '0:00';
+    restLabel.textContent = 'לסט הבא';
     restBar.style.transform = 'scaleX(0)';
     if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
     setTimeout(function () { if (!restTimer) restEl.hidden = true; }, 4000);
   }
-
   $('#restSkip').addEventListener('click', function () { stopRest(false); });
 
   /* ---------- הגדרות ---------- */
@@ -664,8 +789,7 @@
     if (api) store.set('api', api); else store.del('api');
     syncError = '';
     paintSync();
-    flushQueue();
-    pullLast();
+    Promise.resolve(flushQueue()).then(function () { pullLast(); pullHistory(); });
   }
 
   function openSettings() {
@@ -678,7 +802,6 @@
     if (url && !validApi(url)) { alert('זו לא נראית כתובת Web App של Apps Script.'); return; }
     applyApi(url);
   }
-
   $('#openSettings').addEventListener('click', openSettings);
 
   $('#testApi').addEventListener('click', async function () {
@@ -686,8 +809,7 @@
     if (!validApi(url)) { testResult.textContent = 'הכתובת צריכה להתחיל ב-script.google.com ולהסתיים ב-/exec.'; return; }
     testResult.textContent = 'בודק…';
     try {
-      const res = await fetch(url + '?action=ping');
-      const data = await res.json();
+      const data = await (await fetch(url + '?action=ping')).json();
       testResult.textContent = data && data.ok ? 'החיבור תקין ✓' : 'הגיליון ענה, אבל לא כמצופה.';
     } catch (e) {
       testResult.textContent = 'אין חיבור. בדוק שהפריסה מוגדרת עם גישה ל"כל אחד".';
@@ -704,9 +826,9 @@
   /* ---------- התחלה ---------- */
   window.addEventListener('online', flushQueue);
   store.set('draft', draft);
+  store.set('log', log);
   render();
-  flushQueue();
-  pullLast();
+  Promise.resolve(flushQueue()).then(function () { pullLast(); pullHistory(); });
 })();
 </script>
 </body>
